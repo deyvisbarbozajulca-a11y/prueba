@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="I.E. San Martín de Porres JEC — Portal oficial. Noticias, comunicados, recursos académicos y más. C.P. San Martín de Porres, Chepén, La Libertad. UGEL Pacasmayo."/>
+<title>I.E. San Martín de Porres JEC · Chepén — UGEL Pacasmayo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ═══════════════════════════════════════════
+   I.E. SAN MARTÍN DE PORRES JEC  ·  2025
+   Inspirado en: Humble ISD · Canterbury School
+   Portage Public Schools · Solanco SD
+   ═══════════════════════════════════════════ */
+:root{
+  --blue:    #004b80;  --blue-d:  #003560;  --blue-dd: #002040;
+  --blue-l:  #e6f2fb;  --blue-ll: #f0f7fd;
+  --red:     #E8203A;  --red-d:   #c0182f;  --red-l:   #fef0f2;
+  --gold:    #c9963a;  --gold-l:  #fdf5e8;
+  --white:   #ffffff;  --off:     #f5f4f1;
+  --border:  #e8e6e0;  --text:    #1c1b18;
+  --muted:   #6b6960;  --muted2:  #9b9890;
+  --fd: 'Fraunces', Georgia, serif;
+  --fb: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --sh-sm: 0 2px 10px rgba(0,0,0,.09);
+  --sh-md: 0 6px 28px rgba(0,0,0,.11);
+  --sh-lg: 0 16px 56px rgba(0,0,0,.13);
+  --r:10px; --rl:16px;
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);background:var(--off);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:inherit} img{display:block;max-width:100%}
+ul{list-style:none} button{cursor:pointer;font-family:var(--fb);border:none;background:none}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* ── LOADER ────────────────────────────────── */
+#loader{position:fixed;inset:0;background:var(--blue-dd);z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .55s var(--ease),visibility .55s var(--ease)}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-icon{font-size:48px;animation:ldP 1.4s ease-in-out infinite}
+.ld-name{font-family:var(--fd);color:#fff;font-size:17px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.ld-bar{width:140px;height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));animation:ldF 1.5s ease forwards}
+@keyframes ldP{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes ldF{from{width:0}to{width:100%}}
+
+/* ── UTILITY BAR ───────────────────────────── */
+#util-bar{background:var(--blue-dd);border-bottom:1px solid rgba(255,255,255,.06);font-size:11.5px;color:rgba(255,255,255,.55);position:relative;z-index:400}
+.util-inner{display:flex;align-items:center;justify-content:space-between;height:34px;gap:16px}
+.util-l{display:flex;align-items:center;gap:18px}
+.util-l span{display:flex;align-items:center;gap:5px}
+.util-l i{color:var(--red);font-size:10px}
+.util-r{display:flex;gap:0}
+.util-r a{display:flex;align-items:center;gap:5px;height:34px;padding:0 13px;color:rgba(255,255,255,.55);border-left:1px solid rgba(255,255,255,.07);font-size:11.5px;font-weight:500;transition:all .2s var(--ease)}
+.util-r a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.util-r a.ui{background:var(--red);color:#fff;border-color:var(--red)}
+.util-r a.ui:hover{background:var(--red-d)}
+
+/* ── HEADER ────────────────────────────────── */
+#site-header{background:var(--blue);position:relative;overflow:hidden}
+#site-header::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none}
+#site-header::after{content:'';position:absolute;right:-120px;top:-60px;width:400px;height:400px;border-radius:50%;border:72px solid rgba(232,32,58,.1);pointer-events:none}
+.header-inner{position:relative;z-index:2;display:flex;align-items:center;gap:22px;padding:22px 0}
+.h-esc{width:78px;height:78px;flex-shrink:0;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;transition:transform .3s var(--ease),border-color .3s}
+.h-esc:hover{transform:scale(1.05);border-color:rgba(255,255,255,.4)}
+.h-text{flex:1;min-width:0}
+.h-name{font-family:var(--fd);color:#fff;font-size:25px;font-weight:900;line-height:1.15;letter-spacing:-.2px}
+.h-sub{color:rgba(255,255,255,.6);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;margin-top:5px;font-weight:500}
+.h-badges{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.hb{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.hb-r{background:var(--red);color:#fff}
+.hb-g{background:var(--gold);color:#fff}
+.hb-o{border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.82)}
+.h-stats{display:flex;gap:0;border-left:1px solid rgba(255,255,255,.12);padding-left:28px;flex-shrink:0}
+.hs{text-align:center;padding:0 20px;border-right:1px solid rgba(255,255,255,.1)}
+.hs:last-child{border-right:none;padding-right:0}
+.hs-n{font-family:var(--fd);font-size:30px;font-weight:700;color:#fff;line-height:1}
+.hs-n em{font-size:15px;color:var(--gold);font-style:normal}
+.hs-l{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+.hdr-line{height:3px;background:linear-gradient(90deg,var(--red) 0%,var(--gold) 50%,var(--blue) 100%)}
+
+/* ── NAVBAR ────────────────────────────────── */
+#navbar{background:var(--blue-d);position:sticky;top:0;z-index:5000;box-shadow:0 2px 20px rgba(0,0,0,.22)}
+.nav-wrap{display:flex;align-items:stretch;height:52px;position:relative}
+.nav-brand{display:none;align-items:center;gap:10px;padding:0 18px;border-right:1px solid rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;flex-shrink:0}
+.nav-brand span{background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.6px;text-transform:uppercase}
+
+/* Nav list */
+#nav-ul{display:flex;align-items:stretch;height:52px;flex-shrink:0}
+#nav-ul>li{position:relative;display:flex;align-items:stretch;height:52px}
+#nav-ul>li>a{display:flex;align-items:center;gap:6px;padding:0 15px;height:52px;color:rgba(255,255,255,.8);font-size:13px;font-weight:500;letter-spacing:.15px;white-space:nowrap;position:relative;transition:color .2s,background .2s}
+#nav-ul>li>a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:3px;border-radius:3px 3px 0 0;background:var(--red);transition:left .25s var(--ease),right .25s var(--ease)}
+#nav-ul>li:hover>a,#nav-ul>li.on>a{color:#fff;background:rgba(255,255,255,.07)}
+#nav-ul>li:hover>a::after,#nav-ul>li.on>a::after{left:0;right:0}
+.na{font-size:9px;opacity:.55;transition:transform .25s}
+#nav-ul>li:hover .na{transform:rotate(180deg);opacity:1}
+
+/* Dropdown */
+.dd{position:absolute;top:calc(100% + 1px);left:0;min-width:240px;
+  background:#fff;border-radius:0 0 var(--r) var(--r);
+  border-top:3px solid var(--red);
+  box-shadow:0 12px 44px rgba(0,30,60,.18),0 2px 6px rgba(0,0,0,.08);
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;
+  z-index:5100;pointer-events:none;overflow:hidden}
+#nav-ul>li:hover .dd{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.dd li{border-bottom:1px solid #f0efec}
+.dd li:last-child{border-bottom:none}
+.dd a{display:flex;align-items:center;gap:11px;padding:11px 18px;color:var(--text);font-size:13.5px;font-weight:400;transition:background .15s,color .15s,padding-left .15s}
+.dd a::after{display:none!important}
+.dd a:hover{background:var(--blue-ll);color:var(--blue);padding-left:22px}
+.dd-ico{width:30px;height:30px;border-radius:8px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--blue);flex-shrink:0;transition:background .15s,color .15s}
+.dd a:hover .dd-ico{background:var(--blue);color:#fff}
+.dd-lbl{display:flex;flex-direction:column}
+.dd-lbl small{font-size:11px;color:var(--muted2);margin-top:1px;display:block}
+
+/* Ticker */
+.nav-tick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;overflow:hidden;border-left:1px solid rgba(255,255,255,.1);padding:0 18px}
+.tick-tag{background:var(--red);color:#fff;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.tick-track{overflow:hidden;flex:1;height:18px}
+.tick-reel{display:flex;flex-direction:column;animation:tScroll 16s linear infinite}
+.tick-reel span{display:block;height:18px;line-height:18px;font-size:12px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick-reel a{color:rgba(255,255,255,.7);transition:color .2s}
+.tick-reel a:hover{color:#fff}
+@keyframes tScroll{0%,22%{transform:translateY(0)}27%,47%{transform:translateY(-18px)}54%,74%{transform:translateY(-36px)}81%,100%{transform:translateY(-54px)}}
+
+/* Search btn */
+.nav-srch{display:flex;align-items:center;gap:7px;padding:0 18px;height:52px;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;border-left:1px solid rgba(255,255,255,.1);transition:all .2s;white-space:nowrap;flex-shrink:0}
+.nav-srch:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* Hamburger */
+.hbg{display:none;flex-direction:column;justify-content:center;gap:5px;padding:0 18px;height:52px;border-left:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.hb-bar{width:21px;height:2px;background:rgba(255,255,255,.8);border-radius:2px;transition:transform .25s,opacity .25s}
+.hbg.x .hb-bar:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hbg.x .hb-bar:nth-child(2){opacity:0;transform:scaleX(0)}
+.hbg.x .hb-bar:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ── SEARCH OVERLAY ────────────────────────── */
+#so{position:fixed;inset:0;background:rgba(0,20,44,.94);z-index:8000;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:110px;
+  opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s;backdrop-filter:blur(12px)}
+#so.on{opacity:1;visibility:visible}
+.so-box{width:100%;max-width:640px;padding:0 24px}
+.so-inp{width:100%;background:transparent;border:none;border-bottom:2px solid rgba(255,255,255,.35);padding:14px 0;font-size:26px;color:#fff;font-family:var(--fd);font-weight:700;outline:none;transition:border-color .2s}
+.so-inp:focus{border-bottom-color:rgba(255,255,255,.8)}
+.so-inp::placeholder{color:rgba(255,255,255,.3)}
+.so-hint{color:rgba(255,255,255,.35);font-size:12px;margin-top:10px}
+.so-close{position:absolute;top:22px;right:28px;color:rgba(255,255,255,.5);font-size:26px;transition:color .2s,transform .2s}
+.so-close:hover{color:#fff;transform:rotate(90deg)}
+
+/* ── HERO ──────────────────────────────────── */
+#hero{background:var(--blue-d);position:relative;overflow:hidden}
+.hero-diag{position:absolute;inset:0;background:linear-gradient(110deg,var(--blue-dd) 45%,transparent 45%);pointer-events:none}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.hero-wrap{display:grid;grid-template-columns:1fr 400px;gap:0;min-height:460px;position:relative;z-index:2}
+.hero-l{padding:56px 40px 56px 0;display:flex;flex-direction:column;justify-content:center}
+.hero-eye{display:inline-flex;align-items:center;gap:7px;background:rgba(232,32,58,.18);border:1px solid rgba(232,32,58,.35);color:#ff8896;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:18px;width:fit-content}
+.hero-eye i{font-size:9px}
+.hero-h1{font-family:var(--fd);font-size:34px;font-weight:900;color:#fff;line-height:1.18;letter-spacing:-.3px;margin-bottom:16px}
+.hero-h1 em{color:var(--gold);font-style:italic}
+.hero-meta{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.hero-meta span{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.55);font-size:12.5px}
+.hero-meta i{color:var(--gold);font-size:11px}
+.hero-p{color:rgba(255,255,255,.65);font-size:15px;line-height:1.72;margin-bottom:28px;max-width:480px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta-p{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:13px 24px;border-radius:var(--r);font-size:14px;font-weight:700;transition:all .22s var(--ease);box-shadow:0 4px 16px rgba(232,32,58,.4)}
+.cta-p:hover{background:var(--red-d);transform:translateY(-2px);box-shadow:0 7px 22px rgba(232,32,58,.5)}
+.cta-s{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.88);padding:13px 24px;border-radius:var(--r);font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.2);transition:all .22s var(--ease);backdrop-filter:blur(4px)}
+.cta-s:hover{background:rgba(255,255,255,.18);color:#fff}
+.hero-r{position:relative;overflow:hidden;background:rgba(255,255,255,.05)}
+.hero-ph{width:100%;height:100%;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:64px;color:rgba(255,255,255,.12);gap:10px;background:linear-gradient(145deg,rgba(0,53,96,.8),rgba(0,32,64,.95))}
+.hero-ph span{font-size:13px;color:rgba(255,255,255,.22);font-family:var(--fb)}
+.hero-ov{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,16,40,.92));padding:32px 24px 20px}
+.ho-cat{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.ho-ttl{font-family:var(--fd);color:#fff;font-size:16px;font-weight:700;line-height:1.35;margin-bottom:10px}
+.ho-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);color:#fff;font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.25);transition:all .2s}
+.ho-btn:hover{background:rgba(255,255,255,.25)}
+
+/* ── QUICK LINKS ───────────────────────────── */
+#qlinks{background:var(--white);border-bottom:1px solid var(--border)}
+.ql-row{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.qli{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 16px;border-right:1px solid var(--border);cursor:pointer;position:relative;overflow:hidden;transition:background .2s}
+.qli:last-child{border-right:none}
+.qli::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform .25s var(--ease);transform-origin:left}
+.qli:hover{background:var(--blue-ll)}
+.qli:hover::after{transform:scaleX(1)}
+.qli-ico{width:46px;height:46px;border-radius:50%;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--blue);transition:background .2s,color .2s,transform .2s;border:1.5px solid rgba(0,75,128,.12)}
+.qli:hover .qli-ico{background:var(--blue);color:#fff;transform:scale(1.08)}
+.qli-name{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;transition:color .2s}
+.qli:hover .qli-name{color:var(--blue)}
+
+/* ── BENTO NEWS ────────────────────────────── */
+#feat-news{padding:48px 0 0}
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--border)}
+.sh-acc{width:5px;height:24px;border-radius:3px;background:var(--red);flex-shrink:0}
+.sh-ttl{font-family:var(--fd);font-size:20px;color:var(--blue-d);font-weight:700;flex:1}
+.sh-lnk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--blue);border:1.5px solid rgba(0,75,128,.25);padding:5px 14px;border-radius:20px;transition:all .2s;white-space:nowrap}
+.sh-lnk:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:48px}
+.b-main{grid-column:span 7;grid-row:span 2}
+.b-side{grid-column:span 5}
+
+.nc{background:var(--white);border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:box-shadow .25s var(--ease),transform .25s var(--ease),border-color .25s;display:flex;flex-direction:column;height:100%}
+.nc:hover{box-shadow:var(--sh-md);transform:translateY(-4px);border-color:transparent}
+.nc-img{overflow:hidden;position:relative;flex-shrink:0}
+.b-main .nc-img{height:250px} .b-side .nc-img{height:150px}
+.nc-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:rgba(0,75,128,.15);transition:transform .5s ease}
+.nc:hover .nc-ph{transform:scale(1.04)}
+.nc-cat{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;z-index:1}
+.cr{background:var(--red);color:#fff} .cb{background:var(--blue);color:#fff}
+.cg{background:#1a8a5a;color:#fff} .co{background:var(--gold);color:#fff}
+.nc-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.b-main .nc-body{padding:22px 24px 24px}
+.nc-ttl{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--blue-d);line-height:1.3;margin-bottom:10px;flex:1}
+.b-main .nc-ttl{font-size:22px;margin-bottom:12px}
+.nc:hover .nc-ttl{color:var(--red)}
+.nc-exc{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nc-meta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted2);padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap}
+.nc-meta i{margin-right:4px;font-size:11px}
+.nc-more{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--blue);transition:gap .2s,color .2s}
+.nc:hover .nc-more{gap:9px;color:var(--red)}
+
+/* ── TWO COLUMN ─────────────────────────────── */
+#main{padding-bottom:60px}
+.two-col{display:grid;grid-template-columns:1fr 330px;gap:32px;align-items:start}
+
+/* List cards */
+.lc{display:flex;gap:0;background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);margin-bottom:12px;cursor:pointer;transition:all .22s var(--ease)}
+.lc:last-child{margin-bottom:0}
+.lc:hover{box-shadow:var(--sh-sm);border-left:4px solid var(--red);transform:translateX(2px)}
+.lc-img{width:100px;flex-shrink:0;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:28px;color:rgba(0,75,128,.25)}
+.lc-body{padding:13px 16px;flex:1}
+.lc-cat{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.lc-ttl{font-size:14px;font-weight:700;color:var(--blue-d);line-height:1.4;margin-bottom:6px}
+.lc:hover .lc-ttl{color:var(--red)}
+.lc-meta{display:flex;gap:12px;font-size:11.5px;color:var(--muted2)}
+.lc-meta i{margin-right:3px;font-size:10.5px}
+
+/* ── SIDEBAR ───────────────────────────────── */
+.sidebar{display:flex;flex-direction:column;gap:22px}
+.wgt{background:var(--white);border-radius:var(--rl);overflow:hidden;border:1px solid var(--border)}
+.wgt-hd{display:flex;align-items:center;gap:9px;padding:12px 18px;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#fff}
+.wgt-hd i{font-size:13px;opacity:.85}
+.wh-b{background:var(--blue)} .wh-r{background:var(--red)} .wh-d{background:var(--blue-d)}
+.wgt-body{padding:12px 18px 14px}
+
+.com{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .18s}
+.com:last-child{border-bottom:none;padding-bottom:0}
+.com:hover .com-ttl{color:var(--red)}
+.com-dt{background:var(--blue-l);border:1px solid rgba(0,75,128,.12);border-radius:8px;padding:5px 7px;text-align:center;flex-shrink:0;min-width:42px}
+.com-dt .d{display:block;font-size:18px;font-weight:800;color:var(--blue);line-height:1}
+.com-dt .m{display:block;font-size:10px;font-weight:600;color:var(--blue);letter-spacing:.4px;text-transform:uppercase}
+.com-ttl{font-size:13px;font-weight:500;color:var(--blue-d);line-height:1.4;margin-bottom:3px}
+.com-tp{font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:4px}
+.urg-dot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+
+.cali{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.cali:last-child{border-bottom:none}
+.cal-bar{width:4px;height:36px;border-radius:3px;flex-shrink:0}
+.cal-day{font-size:11px;color:var(--muted2)} .cal-day strong{color:var(--blue);display:block;font-size:13px}
+.cal-evt{font-size:13px;font-weight:500;color:var(--blue-d)}
+
+.qmini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qmi{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;background:var(--off);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;text-align:center;font-size:11.5px;font-weight:600;color:var(--blue-d);transition:all .18s}
+.qmi i{font-size:19px;color:var(--blue);transition:transform .2s}
+.qmi:hover{background:var(--blue-l);border-color:rgba(0,75,128,.2);color:var(--blue)}
+.qmi:hover i{transform:scale(1.15)}
+
+.stmini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stm{text-align:center;padding:12px 8px;background:var(--off);border:1px solid var(--border);border-radius:var(--r)}
+.stm .n{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--blue);line-height:1}
+.stm .n.r{color:var(--red)} .stm .n.g{color:var(--gold)}
+.stm .l{font-size:10px;color:var(--muted2);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+
+/* ── BY THE NUMBERS ─────────────────────────── */
+#nums{background:var(--blue-dd);padding:56px 0;position:relative;overflow:hidden}
+#nums::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.nums-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;position:relative;z-index:2}
+.nm{text-align:center;padding:32px 20px;border-right:1px solid rgba(255,255,255,.08);position:relative}
+.nm:last-child{border-right:none}
+.nm::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:40px;height:2px;background:var(--red);border-radius:2px}
+.nm-ico{font-size:26px;color:rgba(255,255,255,.2);margin-bottom:12px}
+.nm-val{font-family:var(--fd);font-size:42px;font-weight:900;color:#fff;line-height:1;margin-bottom:6px}
+.nm-val em{font-size:20px;color:var(--gold);font-style:normal}
+.nm-lbl{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.8px}
+
+/* ── GALLERY ────────────────────────────────── */
+#gallery{padding:56px 0;background:var(--white);border-top:1px solid var(--border)}
+.gal-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:180px 180px;gap:10px;margin-top:24px}
+.gc{border-radius:var(--r);overflow:hidden;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(0,75,128,.2);cursor:pointer;position:relative;transition:transform .28s var(--ease),box-shadow .28s}
+.gc:hover{transform:scale(1.02);box-shadow:var(--sh-md);z-index:2}
+.gc.s2{grid-column:span 2} .gc.r2{grid-row:span 2}
+.gc-ov{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,20,50,.82));display:flex;align-items:flex-end;padding:14px;opacity:0;transition:opacity .25s}
+.gc:hover .gc-ov{opacity:1}
+.gc-ov span{color:#fff;font-size:12.5px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+/* ── DOCS ───────────────────────────────────── */
+#docs{padding:52px 0;background:var(--off);border-top:1px solid var(--border)}
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.dc{display:flex;gap:13px;align-items:flex-start;background:var(--white);padding:15px;border-radius:var(--r);border:1px solid var(--border);cursor:pointer;transition:all .2s var(--ease)}
+.dc:hover{border-color:rgba(0,75,128,.25);background:var(--blue-ll);box-shadow:var(--sh-sm);transform:translateY(-2px)}
+.dc-ico{width:44px;height:44px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.di-p{background:#fef0f2;color:#c0182f} .di-w{background:#e8f0fd;color:#1a3fa0} .di-x{background:#e8f7ef;color:#1a7a4a}
+.dc-info h4{font-size:13.5px;font-weight:700;color:var(--blue-d);margin-bottom:3px}
+.dc-info p{font-size:11.5px;color:var(--muted2)}
+.dc-dl{margin-left:auto;font-size:16px;color:var(--blue);flex-shrink:0;transition:color .2s,transform .2s}
+.dc:hover .dc-dl{color:var(--red);transform:translateY(-2px)}
+
+/* ── CTA BAND ───────────────────────────────── */
+#cta{background:linear-gradient(110deg,var(--blue-dd) 0%,var(--blue) 100%);padding:52px 0;position:relative;overflow:hidden}
+#cta::after{content:'';position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;border:72px solid rgba(232,32,58,.1);pointer-events:none}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;z-index:2}
+.cta-txt h2{font-family:var(--fd);color:#fff;font-size:26px;font-weight:900;margin-bottom:8px;line-height:1.2}
+.cta-txt p{color:rgba(255,255,255,.65);font-size:15px;max-width:520px}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0}
+
+/* ── FOOTER ─────────────────────────────────── */
+footer{background:var(--blue-dd);padding-top:52px}
+.ft-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ft-logo{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.ft-esc{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid rgba(255,255,255,.15)}
+.ft-nm{font-family:var(--fd);color:#fff;font-size:15px;font-weight:700;line-height:1.25}
+.ft-nm small{display:block;color:rgba(255,255,255,.4);font-size:11px;font-family:var(--fb);font-weight:400;margin-top:2px}
+.ft-desc{color:rgba(255,255,255,.5);font-size:13px;line-height:1.75;margin-bottom:18px}
+.ft-soc{display:flex;gap:9px}
+.soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:15px;transition:all .22s var(--ease)}
+.soc:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-3px)}
+.ft-ct{color:rgba(255,255,255,.4);font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin-bottom:14px}
+.ft-lnks{display:flex;flex-direction:column;gap:9px}
+.ft-lnks a{color:rgba(255,255,255,.55);font-size:13px;display:flex;align-items:center;gap:7px;transition:all .18s}
+.ft-lnks a::before{content:'›';color:var(--red);font-size:16px}
+.ft-lnks a:hover{color:#fff;padding-left:4px}
+.ft-contact{display:flex;flex-direction:column;gap:11px}
+.fci{display:flex;align-items:flex-start;gap:10px;color:rgba(255,255,255,.55);font-size:13px}
+.fci i{color:var(--red);margin-top:2px;width:14px;flex-shrink:0}
+.fci strong{display:block;color:rgba(255,255,255,.8);font-size:12px;margin-bottom:1px}
+.ft-copy{background:rgba(0,0,0,.3);padding:0}
+
+/* ── CIST author strip ── */
+.cist-strip{
+  border-bottom:1px solid rgba(255,255,255,.06);
+  padding:18px 0;
+}
+.cist-inner{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.cist-avatar{
+  width:48px;height:48px;flex-shrink:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--blue-d));
+  border:2px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.cist-info{flex:1;min-width:220px}
+.cist-name{
+  color:rgba(255,255,255,.88);font-size:13px;font-weight:700;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;
+}
+.cist-badge{
+  font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.cb-cist{background:var(--red);color:#fff}
+.cb-jec{background:var(--gold);color:#fff}
+.cist-desc{
+  color:rgba(255,255,255,.42);font-size:11px;line-height:1.55;
+  max-width:720px;
+}
+.cist-tags{
+  display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;
+}
+.ctag{
+  font-size:10px;font-weight:500;padding:2px 9px;
+  border-radius:20px;border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.45);white-space:nowrap;
+  transition:all .2s;cursor:default;
+}
+.ctag:hover{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.75)}
+.cist-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;
+}
+.cist-version{
+  font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.5px;text-transform:uppercase;
+}
+.cist-seal{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:4px 12px;font-size:11px;color:rgba(255,255,255,.45);
+}
+.cist-seal i{color:var(--gold);font-size:10px}
+
+/* ── Copyright bottom bar ── */
+.copy-bar{padding:12px 0}
+.ft-copy-i{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:rgba(255,255,255,.28);flex-wrap:wrap;gap:8px}
+.ft-copy-i a{color:rgba(255,255,255,.28);transition:color .2s}
+.ft-copy-i a:hover{color:rgba(255,255,255,.7)}
+.ft-cp-lnks{display:flex;gap:20px}
+.cp-h{color:var(--red)}
+
+/* ── Servicios externos (UGEL / MINEDU) ── */
+.srv-grid{display:flex;flex-direction:column;gap:8px}
+.srv-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;border-radius:var(--r);
+  border:1px solid var(--border);background:var(--off);
+  cursor:pointer;transition:all .2s var(--ease);text-decoration:none;
+  color:var(--text);
+}
+.srv-item:hover{background:var(--blue-l);border-color:rgba(0,75,128,.2);transform:translateX(3px)}
+.srv-ico{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.srv-ico.p{background:#fef0f2;color:#c0182f}
+.srv-ico.b{background:var(--blue-l);color:var(--blue)}
+.srv-ico.g{background:#e8f7ef;color:#1a7a4a}
+.srv-ico.o{background:var(--gold-l);color:var(--gold)}
+.srv-lbl{flex:1}
+.srv-lbl strong{display:block;font-size:13px;font-weight:700;color:var(--blue-d);margin-bottom:1px}
+.srv-lbl span{font-size:11px;color:var(--muted2)}
+.srv-arrow{font-size:12px;color:var(--muted2);transition:color .2s}
+.srv-item:hover .srv-arrow{color:var(--blue)}
+
+/* ── Facebook follow widget ── */
+.fb-wgt{
+  background:linear-gradient(135deg,#1877f2 0%,#0a5ec0 100%);
+  border-radius:var(--rl);overflow:hidden;border:none;
+}
+.fb-head{
+  padding:14px 18px 0;display:flex;align-items:center;gap:10px;
+}
+.fb-ico{
+  width:42px;height:42px;background:rgba(255,255,255,.15);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#fff;border:2px solid rgba(255,255,255,.2);
+}
+.fb-brand{color:#fff}
+.fb-brand strong{display:block;font-size:14px;font-weight:700}
+.fb-brand span{font-size:11px;opacity:.75}
+.fb-body{padding:12px 18px 16px}
+.fb-desc{color:rgba(255,255,255,.8);font-size:12.5px;line-height:1.5;margin-bottom:12px}
+.fb-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#fff;color:#1877f2;
+  font-size:13px;font-weight:700;
+  padding:10px 18px;border-radius:8px;
+  transition:all .2s;width:100%;
+}
+.fb-btn:hover{background:#f0f6ff;transform:scale(1.01)}
+.fb-stats{
+  display:flex;gap:0;border-top:1px solid rgba(255,255,255,.1);
+  margin-top:12px;
+}
+.fb-stat{
+  flex:1;text-align:center;padding:10px 0;
+  border-right:1px solid rgba(255,255,255,.1);
+}
+.fb-stat:last-child{border-right:none}
+.fb-stat .n{font-size:16px;font-weight:700;color:#fff}
+.fb-stat .l{font-size:10px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.4px}
+#btt{position:fixed;bottom:26px;right:26px;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:3000;box-shadow:0 4px 16px rgba(232,32,58,.45);opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s var(--ease)}
+#btt.show{opacity:1;visibility:visible;transform:translateY(0)}
+#btt:hover{background:var(--red-d);transform:translateY(-3px)}
+
+/* ── REVEAL ─────────────────────────────────── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv1{transition-delay:.08s} .rv2{transition-delay:.16s} .rv3{transition-delay:.24s} .rv4{transition-delay:.32s}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+@media(max-width:1100px){
+  .ql-row{grid-template-columns:repeat(4,1fr)}
+  .ql-row .qli:nth-child(n+5){display:none}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .gal-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}
+  .gc.s2,.gc.r2{grid-column:span 1;grid-row:span 1}
+  .nums-grid{grid-template-columns:repeat(2,1fr)}
+  .h-stats{display:none}
+}
+@media(max-width:900px){
+  .bento{grid-template-columns:1fr 1fr}
+  .b-main{grid-column:span 2;grid-row:span 1} .b-side{grid-column:span 1}
+  .two-col{grid-template-columns:1fr}
+  .docs-grid{grid-template-columns:1fr 1fr}
+  .cta-inner{flex-direction:column;text-align:center}
+  .cta-txt p{margin:0 auto}
+}
+@media(max-width:768px){
+  #nav-ul{display:none}
+  #nav-ul.open{display:flex;flex-direction:column;height:auto;position:absolute;top:52px;left:0;right:0;background:var(--blue-dd);z-index:5200;border-top:2px solid var(--red);box-shadow:0 8px 40px rgba(0,0,0,.3);max-height:calc(100vh - 100px);overflow-y:auto}
+  #nav-ul>li{height:auto;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.07)}
+  #nav-ul>li>a{height:48px;padding:0 20px;justify-content:space-between;font-size:14px}
+  #nav-ul>li>a::after{display:none}
+  .dd{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border-top:none;border-radius:0;background:rgba(0,0,0,.22);display:none;pointer-events:auto}
+  #nav-ul>li.mob-dd .dd{display:block}
+  .dd a{color:rgba(255,255,255,.8);padding-left:36px;border-bottom-color:rgba(255,255,255,.06)}
+  .dd a:hover{background:rgba(255,255,255,.08);color:#fff;padding-left:42px}
+  .dd-ico{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+  .hbg{display:flex} .nav-brand{display:flex} .nav-tick{display:none}
+  .nav-srch span{display:none}
+  .hero-wrap{grid-template-columns:1fr} .hero-r{display:none} .hero-l{padding:40px 0}
+  .bento{grid-template-columns:1fr}
+  .b-main,.b-side{grid-column:span 1}
+  .ql-row{grid-template-columns:repeat(4,1fr)}
+  .ql-row .qli:nth-child(n+5){display:flex}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .header-inner{flex-wrap:wrap;gap:14px;padding:18px 0}
+  .h-name{font-size:20px} .docs-grid{grid-template-columns:1fr}
+  .nums-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .wrap{padding:0 16px}
+  .ql-row{grid-template-columns:repeat(3,1fr)}
+  .ql-row .qli:nth-child(n+4){display:none}
+  .hero-h1{font-size:24px}
+  .docs-grid{grid-template-columns:1fr}
+  .util-l{display:none}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .cist-right{display:none}
+  .cist-tags{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-icon">🏫</div>
+  <div class="ld-name">I.E. San Martín de Porres</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- UTILITY BAR -->
+<div id="util-bar">
+  <div class="wrap">
+    <div class="util-inner">
+      <div class="util-l">
+        <span><i class="fa fa-location-dot"></i> C.P. San Martín de Porres, Chepén — La Libertad</span>
+        <span><i class="fa fa-phone"></i> (044) 123-456</span>
+        <span><i class="fa fa-clock"></i> Lun–Vie · 7:30am – 4:00pm</span>
+      </div>
+      <div class="util-r">
+        <a href="#"><i class="fa fa-envelope"></i> Contacto</a>
+        <a href="#"><i class="fa fa-map-location-dot"></i> Mapa del sitio</a>
+        <a href="#" class="ui"><i class="fa fa-lock"></i> Intranet</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="wrap">
+    <div class="header-inner">
+      <div class="h-esc">🏫</div>
+      <div class="h-text">
+        <h1 class="h-name">I.E. San Martín de Porres</h1>
+        <p class="h-sub">Institución Educativa JEC · C.P. San Martín de Porres · Chepén, La Libertad</p>
+        <div class="h-badges">
+          <span class="hb hb-r"><i class="fa fa-star"></i> Jornada Escolar Completa</span>
+          <span class="hb hb-g"><i class="fa fa-award"></i> La Libertad</span>
+          <span class="hb hb-o"><i class="fa fa-graduation-cap"></i> UGEL Pacasmayo</span>
+        </div>
+      </div>
+      <div class="h-stats">
+        <div class="hs"><div class="hs-n" data-target="1240">1,240<em>+</em></div><div class="hs-l">Estudiantes</div></div>
+        <div class="hs"><div class="hs-n" data-target="68" style="color:var(--gold)">68</div><div class="hs-l">Docentes</div></div>
+        <div class="hs"><div class="hs-n" data-target="30">30<em>+</em></div><div class="hs-l">Años</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hdr-line"></div>
+</header>
+
+<!-- NAVBAR -->
+<nav id="navbar" aria-label="Navegación principal">
+  <div class="wrap">
+    <div class="nav-wrap">
+      <div class="nav-brand"><i class="fa fa-school"></i> SMP JEC <span>JEC</span></div>
+      <ul id="nav-ul">
+
+        <!-- 1. INICIO — siempre primero -->
+        <li class="on"><a href="#"><i class="fa fa-house"></i> Inicio</a></li>
+
+        <!-- 2. INSTITUCIÓN — quiénes somos, lo más buscado por nuevos padres -->
+        <li>
+          <a href="#">La Institución <i class="fa fa-chevron-down na"></i></a>
+          <ul class="dd">
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-building-columns"></i></span><span class="dd-lbl">Reseña Histórica <small>Historia de nuestra IE</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-bullseye"></i></span><span class="dd-lbl">Misión y Visión <small>Nuestros principios</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-sitemap"></i></span><span class="dd-lbl">Organigrama <small>Estructura institucional</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-user-tie"></i></span><span class="dd-lbl">Equipo Directivo <small>Director y subdirectores</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-chalkboard-user"></i></span><span class="dd-lbl">Plana Docente <small>Docentes por área</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-file-contract"></i></span><span class="dd-lbl">PEI 2023–2026 <small>Proyecto Educativo Institucional</small></span></a></li>
+          </ul>
+        </li>
+
+        <!-- 3. ACADÉMICO — núcleo del colegio, lo más usado por alumnos y padres -->
+        <li>
+          <a href="#">Académico <i class="fa fa-chevron-down na"></i></a>
+          <ul class="dd">
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-calendar-days"></i></span><span class="dd-lbl">Calendario Escolar 2025 <small>Fechas importantes del año</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-clock-rotate-left"></i></span><span class="dd-lbl">Horarios de Clase <small>Por grado y sección</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-chart-line"></i></span><span class="dd-lbl">Notas y Evaluaciones <small>Consulta de calificaciones</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-book-open"></i></span><span class="dd-lbl">Área Curricular <small>Cursos y contenidos</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-laptop-code"></i></span><span class="dd-lbl">Recursos Digitales <small>Word, Excel, PowerPoint</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-wrench"></i></span><span class="dd-lbl">Área Técnico-Productiva <small>Talleres y especialidades</small></span></a></li>
+          </ul>
+        </li>
+
+        <!-- 4. COMUNICADOS — alta frecuencia de consulta por padres -->
+        <li>
+          <a href="#">Comunicados <i class="fa fa-chevron-down na"></i></a>
+          <ul class="dd">
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-bullhorn"></i></span><span class="dd-lbl">Circulares y Avisos <small>Comunicados oficiales</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-clipboard-list"></i></span><span class="dd-lbl">Matrícula 2025 <small>Proceso y requisitos</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-calendar-check"></i></span><span class="dd-lbl">Cronograma de Exámenes <small>Fechas de evaluaciones</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-shield-halved"></i></span><span class="dd-lbl">Normas de Convivencia <small>Reglamento interno</small></span></a></li>
+          </ul>
+        </li>
+
+        <!-- 5. NOTICIAS — vida institucional, logros, eventos -->
+        <li>
+          <a href="#">Noticias <i class="fa fa-chevron-down na"></i></a>
+          <ul class="dd">
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-newspaper"></i></span><span class="dd-lbl">Actualidad Institucional <small>Últimas noticias</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-trophy"></i></span><span class="dd-lbl">Logros y Reconocimientos <small>Premios y distinciones</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-star"></i></span><span class="dd-lbl">Alumnos Destacados <small>Reconocimientos estudiantiles</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-futbol"></i></span><span class="dd-lbl">Deportes <small>Campeonatos y torneos</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-masks-theater"></i></span><span class="dd-lbl">Actividades Culturales <small>Arte, música y danza</small></span></a></li>
+          </ul>
+        </li>
+
+        <!-- 6. COMUNIDAD — padres, ex alumnos, órganos de participación -->
+        <li>
+          <a href="#">Comunidad <i class="fa fa-chevron-down na"></i></a>
+          <ul class="dd">
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-users"></i></span><span class="dd-lbl">APAFA <small>Asociación de padres y madres</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-heart"></i></span><span class="dd-lbl">Comité de Aula <small>Representantes por sección</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-people-group"></i></span><span class="dd-lbl">Comité de Damas <small>Organización de apoyo</small></span></a></li>
+            <li><a href="#"><span class="dd-ico"><i class="fa fa-user-graduate"></i></span><span class="dd-lbl">Ex Alumnos <small>Red de egresados SMP</small></span></a></li>
+          </ul>
+        </li>
+
+        <!-- 7. GALERÍA + CONTACTO — último lugar, menos urgentes -->
+        <li><a href="#">Galería</a></li>
+        <li><a href="#">Contacto</a></li>
+
+      </ul>
+      <div class="nav-tick">
+        <span class="tick-tag">Noticias</span>
+        <div class="tick-track">
+          <div class="tick-reel">
+            <span><a href="#">🏆 Olimpiada Regional: primer lugar en matemáticas — histórico logro institucional</a></span>
+            <span><a href="#">📋 Cronograma del primer bimestre 2025 ya disponible en la sección Documentos</a></span>
+            <span><a href="#">🎭 Festival de talentos este viernes 28 de marzo — toda la comunidad invitada</a></span>
+            <span><a href="#">🏆 Olimpiada Regional: primer lugar en matemáticas — histórico logro institucional</a></span>
+          </div>
+        </div>
+      </div>
+      <button class="nav-srch" id="btn-srch"><i class="fa fa-search"></i> <span>Buscar</span></button>
+      <button class="hbg" id="hbg-btn" aria-expanded="false" aria-label="Menú">
+        <span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div id="so">
+  <button class="so-close" id="so-close"><i class="fa fa-times"></i></button>
+  <div class="so-box">
+    <input class="so-inp" id="so-inp" type="text" placeholder="¿Qué estás buscando?" autocomplete="off"/>
+    <p class="so-hint"><kbd>Enter</kbd> para buscar &nbsp;·&nbsp; <kbd>Esc</kbd> para cerrar</p>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-diag"></div><div class="hero-dots"></div>
+  <div class="wrap">
+    <div class="hero-wrap">
+      <div class="hero-l">
+        <div class="hero-eye"><i class="fa fa-fire"></i> Noticia Destacada</div>
+        <h2 class="hero-h1">Apertura del <em>Año Escolar&nbsp;2025</em> con toda la comunidad educativa</h2>
+        <div class="hero-meta">
+          <span><i class="fa fa-calendar-days"></i> 15 de Marzo, 2025</span>
+          <span><i class="fa fa-user-tie"></i> Dirección I.E.</span>
+          <span><i class="fa fa-eye"></i> 842 visitas</span>
+        </div>
+        <p class="hero-p">Una emotiva ceremonia marcó el inicio del año escolar, reuniendo a docentes, estudiantes y padres de familia del C.P. San Martín de Porres con un compromiso renovado por la educación de calidad bajo la jurisdicción de la UGEL Pacasmayo.</p>
+        <div class="hero-ctas">
+          <a href="#" class="cta-p"><i class="fa fa-book-open"></i> Leer noticia</a>
+          <a href="#" class="cta-s"><i class="fa fa-newspaper"></i> Todas las noticias</a>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="hero-ph"><i class="fa fa-image"></i><span>Fotografía del evento</span></div>
+        <div class="hero-ov">
+          <span class="ho-cat">Evento</span>
+          <p class="ho-ttl">Galería fotográfica: Ceremonia de apertura 2025</p>
+          <a href="#" class="ho-btn"><i class="fa fa-images"></i> Ver 18 fotos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<div id="qlinks">
+  <div class="wrap">
+    <div class="ql-row">
+      <div class="qli rv"><div class="qli-ico"><i class="fa fa-clipboard-list"></i></div><span class="qli-name">Matrícula</span></div>
+      <div class="qli rv rv1"><div class="qli-ico"><i class="fa fa-chart-bar"></i></div><span class="qli-name">Notas</span></div>
+      <div class="qli rv rv2"><div class="qli-ico"><i class="fa fa-calendar-check"></i></div><span class="qli-name">Calendario</span></div>
+      <div class="qli rv rv2"><div class="qli-ico"><i class="fa fa-folder-open"></i></div><span class="qli-name">Documentos</span></div>
+      <div class="qli rv rv3"><div class="qli-ico"><i class="fa fa-users"></i></div><span class="qli-name">Para Padres</span></div>
+      <div class="qli rv rv3"><div class="qli-ico"><i class="fa fa-bus-school"></i></div><span class="qli-name">Transporte</span></div>
+      <div class="qli rv rv4"><div class="qli-ico"><i class="fa fa-phone-volume"></i></div><span class="qli-name">Contacto</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICIAS BENTO -->
+<section id="feat-news">
+  <div class="wrap">
+    <div class="sec-hdr rv">
+      <div class="sh-acc"></div>
+      <h2 class="sh-ttl">Noticias Destacadas</h2>
+      <a href="#" class="sh-lnk">Ver todas <i class="fa fa-arrow-right"></i></a>
+    </div>
+    <div class="bento">
+      <div class="b-main">
+        <div class="nc rv" style="height:100%">
+          <div class="nc-img" style="height:250px;background:linear-gradient(135deg,#e8f2fb,#c8dff5)">
+            <div class="nc-ph"><i class="fa fa-trophy"></i></div>
+            <span class="nc-cat co">🏆 Logros</span>
+          </div>
+          <div class="nc-body">
+            <h3 class="nc-ttl">Alumnos de la I.E. obtienen el primer lugar en Olimpiadas Regionales de Matemáticas — un hito histórico para Chepén</h3>
+            <p class="nc-exc">Por tercer año consecutivo nuestros estudiantes suben al podio, consolidando a la institución como referente académico en La Libertad.</p>
+            <div class="nc-meta">
+              <span><i class="fa fa-calendar"></i> 15 Mar 2025</span>
+              <span><i class="fa fa-eye"></i> 842</span>
+              <span><i class="fa fa-comment"></i> 14</span>
+              <span class="nc-more">Leer más <i class="fa fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-side">
+        <div class="nc rv rv1">
+          <div class="nc-img" style="background:linear-gradient(135deg,#fef0f2,#fdd)">
+            <div class="nc-ph"><i class="fa fa-masks-theater"></i></div>
+            <span class="nc-cat cr">Cultura</span>
+          </div>
+          <div class="nc-body">
+            <h3 class="nc-ttl">Festival de Talentos 2025: arte, música y creatividad estudiantil en un gran evento</h3>
+            <div class="nc-meta"><span><i class="fa fa-calendar"></i> 10 Mar</span><span><i class="fa fa-eye"></i> 318</span><span class="nc-more">Leer <i class="fa fa-arrow-right"></i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="b-side">
+        <div class="nc rv rv2">
+          <div class="nc-img" style="background:linear-gradient(135deg,#e8f7ef,#c8edda)">
+            <div class="nc-ph"><i class="fa fa-flask"></i></div>
+            <span class="nc-cat cg">Infraestructura</span>
+          </div>
+          <div class="nc-body">
+            <h3 class="nc-ttl">Inauguración del nuevo laboratorio de Ciencias con tecnología de última generación</h3>
+            <div class="nc-meta"><span><i class="fa fa-calendar"></i> 8 Mar</span><span><i class="fa fa-eye"></i> 175</span><span class="nc-more">Leer <i class="fa fa-arrow-right"></i></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN AREA + SIDEBAR -->
+<section id="main">
+  <div class="wrap">
+    <div class="two-col">
+      <main>
+        <div class="sec-hdr rv">
+          <div class="sh-acc"></div>
+          <h2 class="sh-ttl">Publicaciones Recientes</h2>
+        </div>
+        <div class="lc rv"><div class="lc-img" style="background:#fef0f2"><i class="fa fa-clipboard-list" style="color:#c0182f"></i></div><div class="lc-body"><div class="lc-cat">📋 Comunicado</div><h3 class="lc-ttl">Cronograma de evaluaciones del primer bimestre 2025 — todos los grados y secciones</h3><div class="lc-meta"><span><i class="fa fa-calendar"></i> 1 Mar 2025</span><span><i class="fa fa-eye"></i> 342 vistas</span></div></div></div>
+        <div class="lc rv rv1"><div class="lc-img"><i class="fa fa-graduation-cap" style="color:var(--blue)"></i></div><div class="lc-body"><div class="lc-cat">🎓 Académico</div><h3 class="lc-ttl">Orientaciones para padres de familia sobre el apoyo en casa durante la Jornada Escolar Completa</h3><div class="lc-meta"><span><i class="fa fa-calendar"></i> 25 Feb 2025</span><span><i class="fa fa-eye"></i> 215 vistas</span></div></div></div>
+        <div class="lc rv rv2"><div class="lc-img" style="background:#e8f7ef"><i class="fa fa-robot" style="color:#1a7a4a"></i></div><div class="lc-body"><div class="lc-cat">⚡ Actividades</div><h3 class="lc-ttl">Inscripciones abiertas para el taller de robótica educativa y programación básica 2025</h3><div class="lc-meta"><span><i class="fa fa-calendar"></i> 20 Feb 2025</span><span><i class="fa fa-eye"></i> 388 vistas</span></div></div></div>
+        <div class="lc rv rv3"><div class="lc-img" style="background:#fdf5e8"><i class="fa fa-trophy" style="color:var(--gold)"></i></div><div class="lc-body"><div class="lc-cat">🏆 Logros</div><h3 class="lc-ttl">Equipo de fútbol clasifica a etapa provincial — cinco victorias consecutivas esta temporada</h3><div class="lc-meta"><span><i class="fa fa-calendar"></i> 14 Feb 2025</span><span><i class="fa fa-eye"></i> 512 vistas</span></div></div></div>
+        <div class="lc rv rv4"><div class="lc-img" style="background:#e8f2fb"><i class="fa fa-book" style="color:var(--blue)"></i></div><div class="lc-body"><div class="lc-cat">📚 Recursos</div><h3 class="lc-ttl">Biblioteca virtual actualizada: más de 200 nuevos títulos disponibles para descargar</h3><div class="lc-meta"><span><i class="fa fa-calendar"></i> 10 Feb 2025</span><span><i class="fa fa-eye"></i> 298 vistas</span></div></div></div>
+      </main>
+      <aside class="sidebar">
+        <div class="wgt rv">
+          <div class="wgt-hd wh-d"><i class="fa fa-chart-simple"></i> En Números</div>
+          <div class="wgt-body"><div class="stmini"><div class="stm"><div class="n">1,240</div><div class="l">Alumnos</div></div><div class="stm"><div class="n r">68</div><div class="l">Docentes</div></div><div class="stm"><div class="n g">30+</div><div class="l">Años</div></div></div></div>
+        </div>
+        <div class="wgt rv">
+          <div class="wgt-hd wh-r"><i class="fa fa-bolt"></i> Accesos Rápidos</div>
+          <div class="wgt-body"><div class="qmini"><div class="qmi"><i class="fa fa-clipboard-list"></i>Matrícula</div><div class="qmi"><i class="fa fa-chart-bar"></i>Notas</div><div class="qmi"><i class="fa fa-calendar"></i>Calendario</div><div class="qmi"><i class="fa fa-folder"></i>Documentos</div><div class="qmi"><i class="fa fa-users"></i>Padres</div><div class="qmi"><i class="fa fa-phone"></i>Contacto</div></div></div>
+        </div>
+        <div class="wgt rv">
+          <div class="wgt-hd wh-b"><i class="fa fa-bullhorn"></i> Comunicados Recientes</div>
+          <div class="wgt-body" style="padding:8px 18px 14px">
+            <div class="com"><div class="com-dt"><span class="d">19</span><span class="m">Mar</span></div><div><div class="com-ttl">Reunión de padres — 5to grado, auditorio principal</div><div class="com-tp"><span class="urg-dot"></span> <span style="color:var(--red);font-weight:600">Urgente</span> · Dirección</div></div></div>
+            <div class="com"><div class="com-dt"><span class="d">15</span><span class="m">Mar</span></div><div><div class="com-ttl">Horario ajustado semana 12 por capacitación docente</div><div class="com-tp"><i class="fa fa-info-circle" style="color:var(--blue);font-size:10px"></i> Informativo</div></div></div>
+            <div class="com"><div class="com-dt"><span class="d">10</span><span class="m">Mar</span></div><div><div class="com-ttl">Entrega de libretas del primer bimestre 2025</div><div class="com-tp"><i class="fa fa-graduation-cap" style="color:var(--blue);font-size:10px"></i> Académico</div></div></div>
+            <div class="com"><div class="com-dt"><span class="d">5</span><span class="m">Mar</span></div><div><div class="com-ttl">Inscripciones: taller de robótica educativa</div><div class="com-tp"><i class="fa fa-robot" style="color:var(--blue);font-size:10px"></i> Actividades</div></div></div>
+          </div>
+        </div>
+        <div class="wgt rv">
+          <div class="wgt-hd wh-b"><i class="fa fa-calendar-days"></i> Próximas Actividades</div>
+          <div class="wgt-body" style="padding:8px 18px 14px">
+            <div class="cali"><div class="cal-bar" style="background:var(--red)"></div><div><div class="cal-day"><strong>20 Mar 2025</strong> Mañana</div><div class="cal-evt">Día del padre de familia</div></div></div>
+            <div class="cali"><div class="cal-bar" style="background:var(--blue)"></div><div><div class="cal-day"><strong>28 Mar 2025</strong> Próxima semana</div><div class="cal-evt">Cierre del primer bimestre</div></div></div>
+            <div class="cali"><div class="cal-bar" style="background:var(--gold)"></div><div><div class="cal-day"><strong>4 Abr 2025</strong> Próximamente</div><div class="cal-evt">Inicio vacaciones intermedias</div></div></div>
+            <div class="cali"><div class="cal-bar" style="background:#aaa"></div><div><div class="cal-day"><strong>21 Abr 2025</strong> Próximamente</div><div class="cal-evt">Inicio del segundo bimestre</div></div></div>
+          </div>
+        </div>
+
+        <!-- Mesa de Partes Virtual UGEL -->
+        <div class="wgt rv">
+          <div class="wgt-hd" style="background:linear-gradient(90deg,#003560,#004b80)">
+            <i class="fa fa-inbox"></i> Mesa de Partes Virtual
+          </div>
+          <div class="wgt-body" style="padding:14px 18px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <div style="width:44px;height:44px;background:var(--blue-l);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📬</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--blue-d);margin-bottom:2px">UGEL Pacasmayo</div>
+                <div style="font-size:11.5px;color:var(--muted2)">Envía tu documento en línea, sin colas</div>
+              </div>
+            </div>
+            <a href="https://forms.gle/MiQatCuAr2rKLjb26" target="_blank" rel="noopener"
+               style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;padding:11px 16px;border-radius:8px;font-size:13px;font-weight:700;width:100%;transition:all .2s;box-shadow:0 3px 10px rgba(0,75,128,.3)">
+              <i class="fa fa-paper-plane"></i> Ingresar a Mesa de Partes
+            </a>
+            <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--muted2)">
+              <i class="fa fa-clock" style="margin-right:4px"></i>Disponible las 24 horas
+            </div>
+          </div>
+        </div>
+
+        <!-- Mi Boleta Personal Activo -->
+        <div class="wgt rv">
+          <div class="wgt-hd" style="background:linear-gradient(90deg,#1a7a4a,#22a060)">
+            <i class="fa fa-file-invoice-dollar"></i> Mi Boleta — Personal Activo
+          </div>
+          <div class="wgt-body" style="padding:14px 18px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <div style="width:44px;height:44px;background:#e8f7ef;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💰</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--blue-d);margin-bottom:2px">Boleta de pago MINEDU</div>
+                <div style="font-size:11.5px;color:var(--muted2)">Consulta tu boleta mensual en línea</div>
+              </div>
+            </div>
+            <a href="http://miboleta.minedu.gob.pe/Account/Login" target="_blank" rel="noopener"
+               style="display:flex;align-items:center;justify-content:center;gap:8px;background:#1a7a4a;color:#fff;padding:11px 16px;border-radius:8px;font-size:13px;font-weight:700;width:100%;transition:all .2s;box-shadow:0 3px 10px rgba(26,122,74,.3)">
+              <i class="fa fa-arrow-right-to-bracket"></i> Acceder a Mi Boleta
+            </a>
+            <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--muted2)">
+              <i class="fa fa-shield-halved" style="margin-right:4px"></i>Plataforma oficial MINEDU
+            </div>
+          </div>
+        </div>
+
+        <!-- Servicios MINEDU -->
+        <div class="wgt rv">
+          <div class="wgt-hd wh-d"><i class="fa fa-grid-2"></i> Servicios MINEDU</div>
+          <div class="wgt-body" style="padding:10px 14px">
+            <div class="srv-grid">
+              <a href="https://miboleta.minedu.gob.pe" target="_blank" rel="noopener" class="srv-item">
+                <div class="srv-ico g"><i class="fa fa-file-invoice-dollar"></i></div>
+                <div class="srv-lbl"><strong>Mi Boleta</strong><span>Boleta de pago personal</span></div>
+                <i class="fa fa-arrow-up-right-from-square srv-arrow"></i>
+              </a>
+              <a href="https://intranet.minedu.gob.pe" target="_blank" rel="noopener" class="srv-item">
+                <div class="srv-ico b"><i class="fa fa-building"></i></div>
+                <div class="srv-lbl"><strong>Intranet MINEDU</strong><span>Gestión docente</span></div>
+                <i class="fa fa-arrow-up-right-from-square srv-arrow"></i>
+              </a>
+              <a href="https://siagie.minedu.gob.pe" target="_blank" rel="noopener" class="srv-item">
+                <div class="srv-ico b"><i class="fa fa-graduation-cap"></i></div>
+                <div class="srv-lbl"><strong>SIAGIE</strong><span>Matrícula y evaluaciones</span></div>
+                <i class="fa fa-arrow-up-right-from-square srv-arrow"></i>
+              </a>
+              <a href="https://perueduca.pe" target="_blank" rel="noopener" class="srv-item">
+                <div class="srv-ico o"><i class="fa fa-chalkboard-user"></i></div>
+                <div class="srv-lbl"><strong>PerúEduca</strong><span>Capacitación docente</span></div>
+                <i class="fa fa-arrow-up-right-from-square srv-arrow"></i>
+              </a>
+              <a href="https://forms.gle/MiQatCuAr2rKLjb26" target="_blank" rel="noopener" class="srv-item">
+                <div class="srv-ico p"><i class="fa fa-inbox"></i></div>
+                <div class="srv-lbl"><strong>Mesa de Partes UGEL</strong><span>Trámites en línea</span></div>
+                <i class="fa fa-arrow-up-right-from-square srv-arrow"></i>
+              </a>
+              <a href="https://apps.regionlalibertad.gob.pe/seguimientotramite" target="_blank" rel="noopener" class="srv-item">
+                <div class="srv-ico b"><i class="fa fa-magnifying-glass"></i></div>
+                <div class="srv-lbl"><strong>Consulta tu expediente</strong><span>Seguimiento de trámites</span></div>
+                <i class="fa fa-arrow-up-right-from-square srv-arrow"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Síguenos en Facebook -->
+        <div class="fb-wgt rv">
+          <div class="fb-head">
+            <div class="fb-ico"><i class="fab fa-facebook-f"></i></div>
+            <div class="fb-brand">
+              <strong>I.E. San Martín de Porres</strong>
+              <span>Síguenos en Facebook</span>
+            </div>
+          </div>
+          <div class="fb-body">
+            <p class="fb-desc">Entérate primero de noticias, comunicados y actividades de nuestra institución. ¡Únete a nuestra comunidad!</p>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fb-btn">
+              <i class="fab fa-facebook-f"></i> Seguir página
+            </a>
+            <div class="fb-stats">
+              <div class="fb-stat"><div class="n">1.2k</div><div class="l">Seguidores</div></div>
+              <div class="fb-stat"><div class="n">890</div><div class="l">Me gusta</div></div>
+              <div class="fb-stat"><div class="n">Activo</div><div class="l">Estado</div></div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- BY THE NUMBERS -->
+<section id="nums">
+  <div class="wrap">
+    <div class="nums-grid">
+      <div class="nm rv"><div class="nm-ico"><i class="fa fa-users-between-lines"></i></div><div class="nm-val" data-target="1240">0<em>+</em></div><div class="nm-lbl">Estudiantes matriculados</div></div>
+      <div class="nm rv rv1"><div class="nm-ico"><i class="fa fa-chalkboard-user"></i></div><div class="nm-val" data-target="68">0</div><div class="nm-lbl">Docentes calificados</div></div>
+      <div class="nm rv rv2"><div class="nm-ico"><i class="fa fa-trophy"></i></div><div class="nm-val" data-target="24">0<em>+</em></div><div class="nm-lbl">Premios y reconocimientos</div></div>
+      <div class="nm rv rv3"><div class="nm-ico"><i class="fa fa-calendar-days"></i></div><div class="nm-val" data-target="30">0<em>+</em></div><div class="nm-lbl">Años formando líderes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-hdr rv"><div class="sh-acc"></div><h2 class="sh-ttl">Galería Institucional</h2><a href="#" class="sh-lnk">Ver galería completa <i class="fa fa-arrow-right"></i></a></div>
+    <div class="gal-grid">
+      <div class="gc s2 r2 rv" style="background:linear-gradient(135deg,#c8dff5,#e6f2fb)"><i class="fa fa-image"></i><div class="gc-ov"><span>🎓 Ceremonia de apertura 2025</span></div></div>
+      <div class="gc rv rv1" style="background:linear-gradient(135deg,#fdd,#fef0f2)"><i class="fa fa-masks-theater"></i><div class="gc-ov"><span>🎭 Festival de talentos</span></div></div>
+      <div class="gc rv rv2" style="background:linear-gradient(135deg,#fdf5e8,#f5edda)"><i class="fa fa-trophy"></i><div class="gc-ov"><span>🏆 Olimpiadas regionales</span></div></div>
+      <div class="gc rv rv1" style="background:linear-gradient(135deg,#c8edd8,#e8f7ef)"><i class="fa fa-flask"></i><div class="gc-ov"><span>🔬 Nuevo laboratorio</span></div></div>
+      <div class="gc rv rv2" style="background:linear-gradient(135deg,#dde8f8,#e8f2fb)"><i class="fa fa-futbol"></i><div class="gc-ov"><span>⚽ Campeonato provincial</span></div></div>
+      <div class="gc rv rv3" style="background:linear-gradient(135deg,#e8e8f8,#ededfc)"><i class="fa fa-robot"></i><div class="gc-ov"><span>🤖 Taller de robótica</span></div></div>
+      <div class="gc rv rv3" style="background:linear-gradient(135deg,#fef0f2,#fdd)"><i class="fa fa-music"></i><div class="gc-ov"><span>🎵 Banda escolar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTS -->
+<section id="docs">
+  <div class="wrap">
+    <div class="sec-hdr rv"><div class="sh-acc"></div><h2 class="sh-ttl">Documentos y Recursos</h2><a href="#" class="sh-lnk">Ver todos <i class="fa fa-arrow-right"></i></a></div>
+    <div class="docs-grid">
+      <div class="dc rv"><div class="dc-ico di-p"><i class="fa fa-file-pdf"></i></div><div class="dc-info"><h4>Reglamento Interno 2025</h4><p>Actualizado · 2.4 MB · PDF</p></div><i class="fa fa-download dc-dl"></i></div>
+      <div class="dc rv rv1"><div class="dc-ico di-w"><i class="fa fa-file-word"></i></div><div class="dc-info"><h4>Plan Anual de Trabajo</h4><p>2025 · 1.1 MB · Word</p></div><i class="fa fa-download dc-dl"></i></div>
+      <div class="dc rv rv2"><div class="dc-ico di-p"><i class="fa fa-file-pdf"></i></div><div class="dc-info"><h4>Cronograma de Evaluaciones</h4><p>Bimestre I · 890 KB · PDF</p></div><i class="fa fa-download dc-dl"></i></div>
+      <div class="dc rv rv1"><div class="dc-ico di-x"><i class="fa fa-file-excel"></i></div><div class="dc-info"><h4>Registro de Asistencia</h4><p>Plantilla · 340 KB · Excel</p></div><i class="fa fa-download dc-dl"></i></div>
+      <div class="dc rv rv2"><div class="dc-ico di-p"><i class="fa fa-file-pdf"></i></div><div class="dc-info"><h4>Proyecto Educativo Institucional</h4><p>PEI 2023–2026 · 3.8 MB · PDF</p></div><i class="fa fa-download dc-dl"></i></div>
+      <div class="dc rv rv3"><div class="dc-ico di-w"><i class="fa fa-file-word"></i></div><div class="dc-info"><h4>Solicitud de Constancia</h4><p>Formato oficial · 125 KB · Word</p></div><i class="fa fa-download dc-dl"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="cta-txt rv"><h2>Juntos construimos el futuro de nuestra comunidad</h2><p>La I.E. San Martín de Porres JEC lleva más de 30 años formando ciudadanos íntegros en el C.P. San Martín de Porres, Chepén, bajo la jurisdicción de la UGEL Pacasmayo.</p></div>
+      <div class="cta-btns rv rv2">
+        <a href="#" class="cta-p"><i class="fa fa-clipboard-list"></i> Proceso de matrícula</a>
+        <a href="#" class="cta-s"><i class="fa fa-phone"></i> Contáctanos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo"><div class="ft-esc">🏫</div><div class="ft-nm">I.E. San Martín de Porres<small>Jornada Escolar Completa · JEC</small></div></div>
+        <p class="ft-desc">Más de 30 años formando ciudadanos íntegros en el C.P. San Martín de Porres, Chepén, La Libertad. Institución bajo la jurisdicción de la UGEL Pacasmayo. Educamos con valores, ciencia y tecnología.</p>
+        <div class="ft-soc"><a class="soc" href="#"><i class="fab fa-facebook-f"></i></a><a class="soc" href="#"><i class="fab fa-youtube"></i></a><a class="soc" href="#"><i class="fab fa-whatsapp"></i></a><a class="soc" href="#"><i class="fab fa-tiktok"></i></a></div>
+      </div>
+      <div><div class="ft-ct">Navegación</div><nav class="ft-lnks"><a href="#">Inicio</a><a href="#">Noticias</a><a href="#">Comunicados</a><a href="#">Académico</a><a href="#">Galería</a><a href="#">Documentos</a><a href="#">Contacto</a></nav></div>
+      <div><div class="ft-ct">Comunidad</div><nav class="ft-lnks"><a href="#">APAFA</a><a href="#">Comité de Damas</a><a href="#">Ex Alumnos</a><a href="#">Intranet Docente</a><a href="#">Intranet Alumno</a><a href="#">Mapa del Sitio</a></nav></div>
+      <div><div class="ft-ct">Contacto</div><div class="ft-contact"><div class="fci"><i class="fa fa-location-dot"></i><div><strong>Dirección</strong>C.P. San Martín de Porres, Chepén, La Libertad</div></div><div class="fci"><i class="fa fa-phone"></i><div><strong>Teléfono</strong>(044) 123-456</div></div><div class="fci"><i class="fa fa-envelope"></i><div><strong>Correo</strong>ie.sanmartin@ugel-pacasmayo.pe</div></div><div class="fci"><i class="fa fa-clock"></i><div><strong>Atención</strong>Lun–Vie · 7:30am – 4:00pm</div></div></div></div>
+    </div>
+  </div>
+  <div class="ft-copy">
+    <!-- CIST strip — breve y cálido -->
+    <div class="cist-strip">
+      <div class="wrap">
+        <div class="cist-inner">
+          <div class="cist-avatar">💻</div>
+          <div class="cist-info">
+            <div class="cist-name">
+              Diseñado y administrado por el CIST
+              <span class="cist-badge cb-cist">CIST</span>
+              <span class="cist-badge cb-jec">JEC</span>
+            </div>
+            <div class="cist-desc">
+              Coordinación de Innovación y Soporte Tecnológico · I.E. San Martín de Porres · Comprometido con la transformación digital educativa y la Competencia 28 del CNEB.
+            </div>
+            <div class="cist-tags">
+              <span class="ctag">🖥️ Servidores TIC</span>
+              <span class="ctag">🌐 Redes & Seguridad</span>
+              <span class="ctag">🐧 Windows · Linux</span>
+              <span class="ctag">📚 Aulas de Innovación</span>
+              <span class="ctag">🎓 Comp. 28 CNEB</span>
+              <span class="ctag">📋 Normativa MINEDU</span>
+            </div>
+          </div>
+          <div class="cist-right">
+            <div class="cist-seal"><i class="fa fa-star"></i> UGEL Pacasmayo</div>
+            <div class="cist-seal"><i class="fa fa-circle-check"></i> Portal v4.0 · 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Copyright bar -->
+    <div class="copy-bar">
+      <div class="wrap">
+        <div class="ft-copy-i">
+          <span>© 2024–2025 I.E. San Martín de Porres JEC · C.P. San Martín de Porres, Chepén, La Libertad · UGEL Pacasmayo</span>
+          <div class="ft-cp-lnks">
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+            <a href="#">Accesibilidad</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="btt"><i class="fa fa-arrow-up"></i></button>
+
+<script>
+/* Loader */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),1500));
+
+/* Hamburger */
+const hbg=document.getElementById('hbg-btn'),nul=document.getElementById('nav-ul');
+hbg.addEventListener('click',()=>{const o=nul.classList.toggle('open');hbg.classList.toggle('x',o);hbg.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!hbg.contains(e.target)&&!nul.contains(e.target)){nul.classList.remove('open');hbg.classList.remove('x')}});
+
+/* Mobile accordion dropdowns */
+document.querySelectorAll('#nav-ul>li').forEach(li=>{
+  const a=li.querySelector(':scope>a'),dd=li.querySelector('.dd');
+  if(!dd)return;
+  a.addEventListener('click',e=>{
+    if(window.innerWidth<=768){
+      e.preventDefault();
+      const was=li.classList.contains('mob-dd');
+      document.querySelectorAll('#nav-ul>li.mob-dd').forEach(x=>x.classList.remove('mob-dd'));
+      if(!was)li.classList.add('mob-dd');
+    }
+  });
+});
+
+/* Active nav */
+document.querySelectorAll('#nav-ul>li>a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('#nav-ul>li').forEach(l=>l.classList.remove('on'));a.closest('li').classList.add('on')}));
+
+/* Search overlay */
+const so=document.getElementById('so'),soi=document.getElementById('so-inp');
+document.getElementById('btn-srch').addEventListener('click',()=>{so.classList.add('on');setTimeout(()=>soi.focus(),120)});
+document.getElementById('so-close').addEventListener('click',()=>so.classList.remove('on'));
+so.addEventListener('click',e=>{if(e.target===so)so.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')so.classList.remove('on')});
+
+/* Back to top */
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>btt.classList.toggle('show',scrollY>400));
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* Navbar shadow on scroll */
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nb.style.boxShadow=scrollY>8?'0 4px 32px rgba(0,0,0,.3)':'0 2px 20px rgba(0,0,0,.22)'});
+
+/* Reveal on scroll */
+const rvo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvo.observe(el));
+
+/* Animated counters */
+function cUp(el,target){
+  const em=el.querySelector('em')?el.querySelector('em').outerHTML:'';
+  let c=0;const inc=Math.max(1,Math.ceil(target/70));
+  const t=setInterval(()=>{c=Math.min(c+inc,target);el.innerHTML=c.toLocaleString()+em;if(c>=target)clearInterval(t)},20);
+}
+const cobs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.querySelectorAll('[data-target]').forEach(el=>cUp(el,parseInt(el.dataset.target)));
+    cobs.unobserve(e.target);
+  });
+},{threshold:0.4});
+[document.querySelector('.header-inner'),document.querySelector('.nums-grid')].filter(Boolean).forEach(el=>cobs.observe(el));
+</script>
+</body>
+</html>
